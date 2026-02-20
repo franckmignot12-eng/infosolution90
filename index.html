@@ -93,8 +93,8 @@
       align-items: center;
       justify-content: center;
       box-shadow:
-        0 0 15px rgba(79, 70, 229, 0.5),
-        0 0 32px rgba(56, 189, 248, 0.35);
+        0 0 12px rgba(79, 70, 229, 0.4),
+        0 0 24px rgba(56, 189, 248, 0.25);
       font-weight: 700;
       font-size: 0.9rem;
     }
@@ -154,14 +154,15 @@
       border-radius: 999px;
       padding: 0.45rem 1rem;
       border: 1px solid rgba(99, 102, 241, 0.5);
-      background: radial-gradient(circle at top left, rgba(99, 102, 241, 0.35), rgba(15,23,42,0.9));
+      background: radial-gradient(circle at top left, rgba(99, 102, 241, 0.25), rgba(15,23,42,0.96));
       font-size: 0.85rem;
       display: flex;
       align-items: center;
       gap: 0.45rem;
       cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.2s ease;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.8);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.2s ease, filter 0.15s ease;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.8);
+      color: #e5e7eb;
     }
 
     .nav-cta span {
@@ -176,7 +177,8 @@
     .nav-cta:hover {
       transform: translateY(-1px);
       border-color: rgba(52, 211, 153, 0.7);
-      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.95);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.95);
+      filter: brightness(1.03);
     }
 
     /* HERO */
@@ -269,30 +271,33 @@
       gap: 0.45rem;
       font-weight: 600;
       transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+      outline: none;
     }
 
     .btn-primary {
       background: linear-gradient(135deg, #6366f1, #4f46e5);
-      box-shadow: 0 16px 35px rgba(79, 70, 229, 0.6);
+      box-shadow: 0 10px 24px rgba(79, 70, 229, 0.45);
       color: white;
     }
 
     .btn-primary:hover {
       transform: translateY(-1px);
-      filter: brightness(1.03);
-      box-shadow: 0 20px 45px rgba(79, 70, 229, 0.85);
+      filter: brightness(1.01);
+      box-shadow: 0 14px 30px rgba(79, 70, 229, 0.55);
     }
 
     .btn-ghost {
       background: rgba(15, 23, 42, 0.9);
       border: 1px solid rgba(148, 163, 184, 0.45);
       color: var(--text-muted);
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.6);
     }
 
     .btn-ghost:hover {
       transform: translateY(-1px);
-      filter: brightness(1.05);
-      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.9);
+      filter: brightness(1.03);
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.85);
+      color: #e5e7eb;
     }
 
     .hero-note {
@@ -312,8 +317,8 @@
       padding: 1.1rem;
       background: radial-gradient(circle at top left, rgba(99,102,241,0.28), rgba(15,23,42,0.98));
       box-shadow:
-        0 30px 70px rgba(15, 23, 42, 0.95),
-        0 0 80px rgba(56, 189, 248, 0.25);
+        0 22px 55px rgba(15, 23, 42, 0.9),
+        0 0 40px rgba(56, 189, 248, 0.2);
       position: relative;
       overflow: hidden;
     }
@@ -421,7 +426,7 @@
 
     .card-highlight {
       background: var(--card-elevated);
-      box-shadow: 0 22px 55px rgba(15,23,42,0.95);
+      box-shadow: 0 18px 44px rgba(15,23,42,0.9);
     }
 
     .card-badge {
@@ -493,7 +498,7 @@
 
     .pricing-card.popular {
       border-color: rgba(96, 165, 250, 0.9);
-      box-shadow: 0 22px 55px rgba(15,23,42,0.95);
+      box-shadow: 0 20px 48px rgba(15,23,42,0.95);
       background: radial-gradient(circle at top, rgba(59,130,246,0.3), #020617 55%);
     }
 
@@ -667,13 +672,13 @@
     .gallery-item {
       border-radius: 1.2rem;
       overflow: hidden;
-      border:1px solid #1f2937;
+      border: 1px solid var(--border-subtle);
       background: #020617;
     }
 
     .gallery-item img {
       width: 100%;
-      height: 200px;
+      height: 180px;
       object-fit: cover;
       display: block;
     }
@@ -839,6 +844,74 @@
     }
 
   </style>
+
+<style>
+.logo img{
+  transition:transform 0.3s ease, filter 0.3s ease;
+}
+.logo img:hover{
+  transform:scale(1.05);
+  filter:drop-shadow(0 0 8px rgba(99,102,241,0.6));
+}
+.hero-photo img{
+  animation:fadeIn 1.2s ease forwards;
+}
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+</style>
+
+
+<style>
+.btn-primary{
+  background:linear-gradient(135deg,#4f46e5,#22c55e);
+  box-shadow:0 0 20px rgba(79,70,229,0.5);
+}
+.btn-primary:hover{
+  box-shadow:0 0 30px rgba(34,197,94,0.7);
+}
+.hero-title{
+  text-shadow:0 0 18px rgba(99,102,241,0.25);
+}
+.pricing-card.popular{
+  transform:scale(1.03);
+}
+</style>
+
+
+<style>
+/* ===== GALERIE VERSION EXPERT ===== */
+.gallery-item{
+  position:relative;
+  overflow:hidden;
+  transition:transform 0.35s ease, box-shadow 0.35s ease;
+}
+.gallery-item img{
+  transition:transform 0.45s ease, filter 0.45s ease;
+}
+.gallery-item:hover{
+  transform:translateY(-6px) scale(1.01);
+  box-shadow:0 20px 40px rgba(0,0,0,0.6);
+}
+.gallery-item:hover img{
+  transform:scale(1.08);
+  filter:brightness(1.05) saturate(1.1);
+}
+.gallery-item::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:1.2rem;
+  box-shadow:0 0 0px rgba(99,102,241,0);
+  transition:box-shadow 0.4s ease;
+}
+.gallery-item:hover::after{
+  box-shadow:0 0 30px rgba(99,102,241,0.35),
+             0 0 60px rgba(34,197,94,0.25);
+}
+</style>
+
 </head>
 <body>
 
@@ -847,7 +920,7 @@
     <div class="container">
       <nav class="nav">
         <div class="logo">
-          <div class="logo-mark">IS</div>
+          <img src="logo.png" alt="INFOSOLUTION 90" style="height:42px;border-radius:8px;">
           <div class="logo-text">
             <span>INFO-SOLUTIONS</span>
             <span>Dépannage & services informatiques</span>
@@ -860,9 +933,10 @@
           <a href="#tarifs">Tarifs</a>
           <a href="#apropos">À propos</a>
           <a href="#contact">Contact</a>
-          <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
-            <span>06&nbsp;95&nbsp;16&nbsp;20&nbsp;36</span>
-            <small>Appel direct</small>
+          <a href="tel:+33695162036" class="nav-cta call-glow">
+  <span>06&nbsp;95&nbsp;16&nbsp;20&nbsp;36</span>
+  <small>Appel direct</small>
+</a>
           </button>
         </div>
       </nav>
@@ -880,7 +954,7 @@
             Info-Solutions • Territoire de Belfort & alentours
           </div>
           <h1 class="hero-title">
-            Dépannage, maintenance & optimisation PC pour
+            ⭐ Expert IT • INFOSOLUTION 90<br>Dépannage, maintenance & optimisation PC pour
             <span>particuliers, pros & gamers</span>.
           </h1>
           <p class="hero-subtitle">
@@ -911,7 +985,8 @@
         <div>
           <div class="hero-card">
             <div class="hero-photo">
-              <img src="https://images.pexels.com/photos/1181675/pexels-photo-1181675.jpeg" alt="Technicien informatique au travail">
+              <!-- 🖼️ Mets ici ta propre photo : remplace hero.jpg par ton fichier -->
+              <img src="setup.jpg" alt="Technicien informatique au travail">
             </div>
 
             <div class="hero-floating-badge">
@@ -988,129 +1063,87 @@
       </div>
     </section>
 
+    
     <!-- TARIFS -->
     <section id="tarifs">
       <div class="container">
         <div class="section-headline">
           <span class="section-kicker">Tarifs</span>
-          <h2 class="section-title">Interventions & abonnements sans engagement</h2>
+          <h2 class="section-title">Grille tarifaire 2026</h2>
           <p class="section-subtitle">
-            Deux possibilités : une intervention ponctuelle quand vous en avez besoin, ou des formules d’abonnement
-            <strong>sans obligation</strong>, résiliables à tout moment, pour être accompagné sur la durée.
+            Des tarifs clairs, transparents et sans surprise. Chaque intervention est expliquée et validée avant réalisation.
           </p>
         </div>
 
-        <!-- INTERVENTIONS PONCTUELLES -->
-        <div class="pricing-grid" style="margin-bottom:2.2rem;">
+        <div class="pricing-grid" style="margin-bottom:2.5rem;">
+
           <article class="pricing-card">
             <div class="pricing-pill">Particuliers</div>
-            <div class="pricing-name">Dépannage standard</div>
-            <div class="pricing-focus">Intervention ponctuelle</div>
-            <div class="pricing-price">39&nbsp;€ <span>/ intervention</span></div>
+            <div class="pricing-name">Assistance informatique</div>
+            <div class="pricing-price">65 € <span>/ heure</span></div>
             <ul class="pricing-list">
-              <li>Diagnostic + résolution simple</li>
-              <li>Nettoyage logiciel de base</li>
-              <li>Conseils pour éviter que le problème revienne</li>
+              <li>Dépannage logiciel</li>
+              <li>Suppression virus</li>
+              <li>Optimisation Windows</li>
+              <li>Installation imprimante / box / mail</li>
             </ul>
-            <p class="pricing-bottom-note">Sur place ou à distance selon le cas.</p>
           </article>
 
           <article class="pricing-card popular">
             <div class="pricing-pill">Gamers</div>
-            <div class="pricing-name">Pack optimisation gaming</div>
-            <div class="pricing-focus">Intervention ponctuelle</div>
-            <div class="pricing-price">59&nbsp;€ <span>/ pack</span></div>
+            <div class="pricing-name">Optimisation & performance</div>
+            <div class="pricing-price">75 € <span>/ heure</span></div>
             <ul class="pricing-list">
-              <li>Optimisation Windows et pilotes pour le jeu</li>
-              <li>Réglages adaptés à votre écran et vos jeux</li>
-              <li>Analyse de la connexion et recommandations</li>
-              <li>Compte-rendu simple de tout ce qui est fait</li>
+              <li>Optimisation FPS & stabilité</li>
+              <li>Réglages pilotes & système</li>
+              <li>Analyse latence réseau</li>
+              <li>Conseils upgrade matériel</li>
             </ul>
-            <p class="pricing-bottom-note">
-              Idéal avant un gros jeu ou pour stabiliser vos FPS.
-            </p>
           </article>
 
           <article class="pricing-card">
             <div class="pricing-pill">Professionnels</div>
-            <div class="pricing-name">Intervention & suivi</div>
-            <div class="pricing-focus">Intervention ponctuelle</div>
-            <div class="pricing-price">À partir de 79&nbsp;€ <span>/ intervention</span></div>
+            <div class="pricing-name">Maintenance & support IT</div>
+            <div class="pricing-price">95 € <span>/ heure</span></div>
             <ul class="pricing-list">
-              <li>Diagnostic sur site ou à distance</li>
-              <li>Remise en état d’un poste ou petit parc</li>
-              <li>Conseils d’évolution et de sécurisation</li>
+              <li>Installation & configuration postes</li>
+              <li>Réseau & sécurisation</li>
+              <li>Support prioritaire</li>
+              <li>Conseils évolution infrastructure</li>
             </ul>
-            <p class="pricing-bottom-note">
-              Tarif adapté selon la complexité et le nombre de postes.
-            </p>
           </article>
-        </div>
 
-        <!-- ABONNEMENTS SANS ENGAGEMENT -->
-        <div class="section-headline" style="margin-bottom:1.4rem;">
-          <span class="section-kicker">Abonnements sans obligation</span>
-          <h3 class="section-title">Rester accompagné toute l’année, sans engagement</h3>
-          <p class="section-subtitle">
-            Ces formules vous permettent d’avoir un technicien à portée de main, sans surprise :
-            <strong>aucune durée minimum</strong>, résiliable à tout moment.
-          </p>
         </div>
 
         <div class="pricing-grid">
-          <article class="pricing-card">
-            <div class="pricing-pill">Particuliers</div>
-            <div class="pricing-name">Abonnement Confort</div>
-            <div class="pricing-focus">Pour un usage quotidien serein</div>
-            <div class="pricing-price">19&nbsp;€ <span>/ mois</span></div>
-            <ul class="pricing-list">
-              <li>1 contrôle préventif à distance / trimestre</li>
-              <li>Aide à distance pour les petits soucis courants</li>
-              <li>Remise sur les interventions plus lourdes</li>
-            </ul>
-            <p class="pricing-bottom-note">
-              Sans engagement : résiliable quand vous le souhaitez.
-            </p>
-          </article>
 
-          <article class="pricing-card popular">
-            <div class="pricing-pill">Gamers</div>
-            <div class="pricing-name">Abonnement Gamer+</div>
-            <div class="pricing-focus">Pour garder un PC toujours prêt à jouer</div>
-            <div class="pricing-price">29&nbsp;€ <span>/ mois</span></div>
-            <ul class="pricing-list">
-              <li>Optimisation régulière des réglages (jeu & système)</li>
-              <li>Check-up des performances et conseils d’upgrade</li>
-              <li>Support prioritaire en cas de problème avant/après partie</li>
-            </ul>
-            <p class="pricing-bottom-note">
-              Sans engagement : parfait pour les joueurs réguliers.
-            </p>
+          <article class="pricing-card">
+            <div class="pricing-pill">Prestations spécifiques</div>
+            <div class="pricing-name">Récupération de données</div>
+            <div class="pricing-price">80 € <span>/ heure</span></div>
           </article>
 
           <article class="pricing-card">
-            <div class="pricing-pill">Professionnels</div>
-            <div class="pricing-name">Abonnement Pro</div>
-            <div class="pricing-focus">Pour une activité plus sereine</div>
-            <div class="pricing-price">49&nbsp;€ <span>/ mois</span></div>
-            <ul class="pricing-list">
-              <li>Support à distance prioritaire sur les horaires d’ouverture</li>
-              <li>Suivi régulier de 1 à 3 postes (PC ou portables)</li>
-              <li>Conseils d’évolution et de sécurité inclus</li>
-            </ul>
-            <p class="pricing-bottom-note">
-              Sans obligation : formule ajustable ou résiliable à tout moment.
-            </p>
+            <div class="pricing-pill">Déplacement</div>
+            <div class="pricing-name">À domicile (15 km)</div>
+            <div class="pricing-price">25 € <span>/ intervention</span></div>
           </article>
+
+          <article class="pricing-card">
+            <div class="pricing-pill">Diagnostic atelier</div>
+            <div class="pricing-name">Analyse complète</div>
+            <div class="pricing-price">49 € <span>/ forfait</span></div>
+          </article>
+
         </div>
 
-        <p style="font-size:0.8rem;color:var(--text-muted);margin-top:1.2rem;">
-          💡 Les montants ci-dessus sont des exemples de base. Tu pourras les ajuster plus tard si tu veux.
+        <p style="font-size:0.85rem;color:var(--text-muted);margin-top:1.5rem;">
+          TVA non applicable, article 293 B du CGI. Prix exprimés en euros TTC.
         </p>
+
       </div>
     </section>
-
-    <!-- POURQUOI NOUS -->
+<!-- POURQUOI NOUS -->
     <section>
       <div class="container">
         <div class="section-headline">
@@ -1200,7 +1233,8 @@
 
         <div class="gallery-grid">
           <article class="gallery-item">
-            <img src="https://images.pexels.com/photos/1181467/pexels-photo-1181467.jpeg" alt="Dépannage informatique pour particuliers">
+            
+            <img src="images/depannage.jpg" alt="Dépannage informatique pour particuliers">
             <div class="gallery-caption">
               <strong>Particuliers</strong>
               Remise en état d’ordinateurs trop lents, suppression de virus,
@@ -1209,7 +1243,8 @@
           </article>
 
           <article class="gallery-item">
-            <img src="https://images.pexels.com/photos/907230/pexels-photo-907230.jpeg" alt="Setup gaming avec écran et PC">
+            
+            <img src="images/gaming.jpg" alt="Setup gaming avec écran et PC">
             <div class="gallery-caption">
               <strong>Gamers</strong>
               Optimisation des FPS, réglages graphiques adaptés, conseils pour
@@ -1218,7 +1253,8 @@
           </article>
 
           <article class="gallery-item">
-            <img src="https://images.pexels.com/photos/1181263/pexels-photo-1181263.jpeg" alt="Postes de travail en entreprise">
+            
+            <img src="images/entreprise.jpg" alt="Postes de travail en entreprise">
             <div class="gallery-caption">
               <strong>Professionnels</strong>
               Postes de travail fiables, conseils de sécurité, accompagnement
@@ -1257,7 +1293,7 @@
               <div class="contact-label">E-mail</div>
               <div class="contact-value">
                 <!-- 🔧 Quand tu auras un vrai mail pro, remplace ici -->
-                <a href="mailto:contact@info-solutions.fr">contact@info-solutions.fr</a>
+                <a href="mailto:infosolution.services90@gmail.com">infosolution.services90@gmail.com</a>
               </div>
             </div>
 
@@ -1308,7 +1344,7 @@
 
   <footer>
     <div class="container footer-row">
-      <div>© <span id="year"></span> Info-Solutions. Tous droits réservés.</div>
+      <div>© <span id="year"></span> INFOSOLUTION 90 — Expert Informatique & Performance Gaming.</div>
       <div class="footer-links">
         <a href="#accueil">Haut de page</a>
         <a href="#services">Services</a>
@@ -1324,4 +1360,3 @@
   </script>
 </body>
 </html>
-
